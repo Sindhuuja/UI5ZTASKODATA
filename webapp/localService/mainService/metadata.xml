@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZORDERSRV_21_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ORDERITEM" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Ono"/>
+                </Key>
+                <Property Name="Ono" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Order number"/>
+                <Property Name="Oin" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Order item number"/>
+                <Property Name="Odes" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Order Description"/>
+            </EntityType>
+            <EntityType Name="ORDERDETAILS" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Ono"/>
+                </Key>
+                <Property Name="Ono" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Order number"/>
+                <Property Name="Odate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Order Date"/>
+                <Property Name="Pmtmd" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Payment mode"/>
+                <NavigationProperty Name="HEADERTOITEM" Relationship="ZORDERSRV_21_SRV.HEADERTOITEM" FromRole="FromRole_HEADERTOITEM" ToRole="ToRole_HEADERTOITEM"/>
+            </EntityType>
+            <Association Name="HEADERTOITEM" sap:content-version="1">
+                <End Type="ZORDERSRV_21_SRV.ORDERDETAILS" Multiplicity="1" Role="FromRole_HEADERTOITEM"/>
+                <End Type="ZORDERSRV_21_SRV.ORDERITEM" Multiplicity="*" Role="ToRole_HEADERTOITEM"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_HEADERTOITEM">
+                        <PropertyRef Name="Ono"/>
+                    </Principal>
+                    <Dependent Role="ToRole_HEADERTOITEM">
+                        <PropertyRef Name="Ono"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZORDERSRV_21_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ORDERITEMSet" EntityType="ZORDERSRV_21_SRV.ORDERITEM" sap:content-version="1"/>
+                <EntitySet Name="ORDERDETAILSSet" EntityType="ZORDERSRV_21_SRV.ORDERDETAILS" sap:content-version="1"/>
+                <AssociationSet Name="HEADERTOITEMSet" Association="ZORDERSRV_21_SRV.HEADERTOITEM" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ORDERDETAILSSet" Role="FromRole_HEADERTOITEM"/>
+                    <End EntitySet="ORDERITEMSet" Role="ToRole_HEADERTOITEM"/>
+                </AssociationSet>
+            </EntityContainer>
+            <atom:link rel="self" href="http://192.168.110.43:8001/sap/opu/odata/sap/ZORDERSRV_21_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://192.168.110.43:8001/sap/opu/odata/sap/ZORDERSRV_21_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

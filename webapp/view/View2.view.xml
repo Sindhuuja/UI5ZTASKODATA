@@ -1,0 +1,67 @@
+<mvc:View
+    controllerName="com.fiori.ztask.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        title="Order Item Details"
+        showNavButton="true"
+        navButtonPress="onNavBack">
+
+        <content>
+
+            <VBox class="sapUiSmallMargin">
+
+                <ObjectHeader
+                    title="Order Items"
+                    number="{itemModel>/orderNo}" />
+
+                <Table
+                    id="itemTable"
+                    growing="true"
+                    inset="false"
+                    items="{itemModel>/items}">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Order Number"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Item Number"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Description"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem>
+
+                            <cells>
+
+                                <Text text="{itemModel>Ono}"/>
+
+                                <Text text="{itemModel>Oin}"/>
+
+                                <Text text="{itemModel>Odes}"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

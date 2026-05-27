@@ -1,0 +1,150 @@
+<mvc:View
+    controllerName="com.fiori.ztask.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:fb="sap.ui.comp.filterbar"
+    displayBlock="true">
+
+    <Page title="Orders Application">
+        <content>
+            <!-- FILTER BAR -->
+            <fb:FilterBar
+                id="filterBar"
+                useToolbar="false"
+                search="onSearch"
+                clear="onClear"
+                showClearOnFB="true"
+                showFilterConfiguration="false">
+                <fb:filterGroupItems>
+                    <!-- ORDER NUMBER -->
+                    <fb:FilterGroupItem
+                        groupName="grp1"
+                        name="OrderNo"
+                        label="Order Number"
+                        visibleInFilterBar="true">
+                        <fb:control>
+                            <ComboBox
+                                id="cbOrderNo"
+                                width="200px"
+                                items="{headerModel>/orderNumbers}">
+                                <core:Item
+                                    key="{headerModel>key}"
+                                    text="{headerModel>text}"/>
+                            </ComboBox>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    <!-- PAYMENT -->
+                    <fb:FilterGroupItem
+                        groupName="grp1"
+                        name="Payment"
+                        label="Payment Mode"
+                        visibleInFilterBar="true">
+                        <fb:control>
+                            <ComboBox
+                                id="cbPayment"
+                                width="200px"
+                                items="{headerModel>/payments}">
+                                <core:Item
+                                    key="{headerModel>key}"
+                                    text="{headerModel>text}"/>
+                            </ComboBox>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    <!-- MULTI COMBO -->
+                    <fb:FilterGroupItem
+                        groupName="grp1"
+                        name="MultiPayment"
+                        label="Multi Payment"
+                        visibleInFilterBar="true">
+                        <fb:control>
+                            <MultiComboBox
+                                id="mcPayment"
+                                width="250px"
+                                items="{headerModel>/payments}">
+                                <core:Item
+                                    key="{headerModel>key}"
+                                    text="{headerModel>text}"/>
+                            </MultiComboBox>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                </fb:filterGroupItems>
+            </fb:FilterBar>
+
+            <!-- TABLE -->
+            <Table
+                id="headerTable"
+                growing="true"
+                growingScrollToLoad="true"
+                inset="false"
+                items="{headerModel>/headers}">
+                <columns>
+                    <Column minScreenWidth="Tablet">
+                        <Text text="Order No" />
+                    </Column>
+                    <Column minScreenWidth="Tablet">
+                        <Text text="Order Date" />
+                    </Column>
+                    <Column minScreenWidth="Tablet">
+                        <Text text="Payment" />
+                    </Column>
+                    <Column hAlign="Center">
+                       <Text text="Action" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <!-- KEY FIELD -->
+                            <Link text="{headerModel>Ono}" press="onPressOrder"/>
+
+                            <!-- DATE -->
+                            <DatePicker
+                                value="{
+                                         path:'headerModel>Odate',
+                                         type:'sap.ui.model.type.Date',
+                                         formatOptions:{
+                                            pattern:'dd-MM-yyyy',
+                                            UTC:true
+                                         }
+                                        }"
+                                editable="{headerModel>editMode}"
+                                displayFormat="dd-MM-yyyy"
+                                valueFormat="yyyy-MM-dd"/>
+
+                            <!-- PAYMENT -->
+                            <ComboBox
+                                selectedKey="{headerModel>Pmtmd}"
+                                editable="{headerModel>editMode}">
+                                <items>
+                                    <core:Item
+                                        key="C"
+                                        text="Cash"
+                                    />
+                                    <core:Item
+                                        key="D"
+                                        text="Debit Card"
+                                    />
+                                    <core:Item
+                                        key="N"
+                                        text="Net Banking"
+                                    />
+                                    <core:Item
+                                        key="U"
+                                        text="UPI"
+                                    />
+                                </items>
+                            </ComboBox>
+
+                            <!-- EDIT SAVE -->
+                            <Button
+                                type="Emphasized"
+                                icon="{= ${headerModel>editMode} ? 'sap-icon://save' : 'sap-icon://edit' }"
+                                press="onEditSave"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
